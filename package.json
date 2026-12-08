@@ -12,6 +12,7 @@
     "build": "astro build && node --experimental-strip-types scripts/alias-beta-dir.mjs",
     "build:release": "pnpm assert:downloads && astro build && node --experimental-strip-types scripts/alias-beta-dir.mjs && pnpm assert:rendered",
     "preview": "astro preview",
+    "dry-run": "node scripts/dry-run.mjs",
     "check": "astro check",
     "test": "node --experimental-strip-types --test scripts/site-metrics.test.mjs scripts/whatsapp-entry.test.mjs scripts/website-regressions.test.mjs scripts/waiting-list.test.mjs",
     "assert:downloads": "node --experimental-strip-types scripts/assert-download-links.mjs links",
