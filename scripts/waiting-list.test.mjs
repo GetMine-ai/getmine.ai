@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { builds, pkbBuilds } from '../src/data/builds.ts';
+import { acceptAnswer, beforeThePress, confirmAnswer, leaveAnswer } from '../src/scripts/joinAnswers.ts';
 import { countries, findCountry, matchCountries } from '../src/data/countries.ts';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -76,7 +77,7 @@ test('every page with a joining button asks the door, and no other page does', (
 test('the waiting list pages stay out of search, and the accept page carries no installer of its own', () => {
   const sitemap = read('dist/sitemap-0.xml');
   assert.ok(!/getmine\.ai\/(?:join|help)/.test(sitemap));
-  for (const page of ['join', 'join/confirm', 'join/confirmed', 'join/accept', 'join/leave', 'help/reinstall']) {
+  for (const page of ['join', 'join/confirm', 'join/accept', 'join/leave', 'help/reinstall']) {
     const html = read(`dist/${page}.html`);
     assert.ok(html.includes('<meta name="robots" content="noindex">'), page);
     assert.ok(!html.includes('sibforms'), page);
@@ -87,6 +88,47 @@ test('the waiting list pages stay out of search, and the accept page carries no 
   for (const build of [builds.mac, builds.windows, pkbBuilds.mac, pkbBuilds.windows]) assert.ok(!accept.includes(build.url));
   const reinstall = read('dist/help/reinstall.html');
   assert.ok(reinstall.includes(builds.mac.url) && !reinstall.includes(pkbBuilds.mac.url));
+});
+
+test('an address alone never says someone has a place, priority, accepted or left', () => {
+  assert.ok(!existsSync(new URL('../dist/join/confirmed.html', import.meta.url)));
+  assert.equal(beforeThePress(undefined), 'invalid');
+  assert.equal(beforeThePress('anything'), 'ask');
+  for (const [page, says] of [
+    ['confirm', 'Confirm your email Confirm my email'],
+    ['accept', 'Welcome to GetMine. Accept your invitation to get started. Accept my place'],
+    ['leave', 'Leave the waiting list? We’ll remove your place and stop waiting-list emails. This does not close an existing GetMine account. Leave the waiting list'],
+  ]) {
+    const html = read(`dist/join/${page}.html`);
+    assert.ok(!/<title>[^<]*(?:ready|confirmed|on the)/i.test(html), page);
+    // Every state waits, hidden, for the script; the first one only asks.
+    const states = html.match(/<section\b[^>]*data-state=[^>]*>/g);
+    assert.ok(states.length > 2 && states.every((state) => /\shidden\b/.test(state)), page);
+    const ask = html.match(/<section\b[^>]*data-state="ask"[^>]*>([\s\S]*?)<\/section>/)[1];
+    const words = ask.replace(/<div class="wl-celebrate[\s\S]*?<\/div>/, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    assert.equal(words, says, page);
+  }
+  // The one thing read from a link beside its token and invitation is which form it came from.
+  const script = read('src/scripts/join.ts');
+  assert.deepEqual([...new Set(script.match(/\blink\.\w+/g))].sort(), ['link.from', 'link.invitation', 'link.token']);
+});
+
+test('only the server’s own answer states a result; anything else is the neutral page', () => {
+  for (const answer of [{}, { outcome: 'standard' }, { outcome: 'priority' }, { outcome: 'refused' }, { priority: true, upgraded: true }, { state: 'priority' }]) {
+    assert.equal(confirmAnswer(answer), 'invalid');
+  }
+  assert.equal(confirmAnswer({ outcome: 'waiting', priority: false, upgraded: false }), 'standard');
+  assert.equal(confirmAnswer({ outcome: 'waiting', priority: true, upgraded: false }), 'priority');
+  assert.equal(confirmAnswer({ outcome: 'waiting', priority: true, upgraded: true }), 'upgraded');
+  for (const outcome of ['ready', 'manual_review', 'expired']) assert.equal(confirmAnswer({ outcome }), outcome);
+
+  assert.equal(acceptAnswer({ state: 'accepted' }), 'accepted');
+  assert.equal(acceptAnswer({ state: 'queued' }), 'expired');
+  for (const answer of [{}, { state: 'installed' }, { error: 'link_unavailable' }]) assert.equal(acceptAnswer(answer), 'invalid');
+
+  assert.equal(leaveAnswer({ state: 'left' }), 'left');
+  assert.equal(leaveAnswer({ error: 'waiting_in_app' }), 'waiting_in_app');
+  for (const answer of [{}, { error: 'link_unavailable' }]) assert.equal(leaveAnswer(answer), 'invalid');
 });
 
 test('country: the app’s 194, each with its own code, named or searched and never guessed', () => {

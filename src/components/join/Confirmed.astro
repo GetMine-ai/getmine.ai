@@ -1,6 +1,6 @@
 ---
-// What a confirmed email means, by the server's answer. Shared by /join/confirm,
-// which confirms, and /join/confirmed, which only shows a state it is told.
+// What a confirmed email means, shown only on the server's answer to the link
+// (src/scripts/joinAnswers.ts).
 import Icon from './Icon.astro';
 import Mark from './Mark.astro';
 import Lifeline from './Lifeline.astro';
@@ -28,13 +28,6 @@ import ShareWaitingList from './ShareWaitingList.astro';
     </div>
   </section>
   <ShareWaitingList />
-  <Lifeline />
-</section>
-
-<section class="wl-card" data-state="already" hidden>
-  <Mark small />
-  <h1 class="wl-title" tabindex="-1">You’re already on the waiting list.</h1>
-  <p class="wl-intro">We’ll email you when your place is ready.</p>
   <Lifeline />
 </section>
 

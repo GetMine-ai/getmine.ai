@@ -1,17 +1,17 @@
 ---
-// Opened from the "your place is ready" email: /join/accept#token=<token>, with
-// &until=<epoch milliseconds> when the place is held until a date. Opening it
-// accepts nothing; the button does.
+// Opened from the "your place is ready" email: /join/accept#token=<token>. Opening
+// it accepts nothing; the button does. Until the server has answered, the page
+// states no place and no date: an address alone proves neither. (The link's
+// &until= is for the server's own page; the email says the date.)
 import JoinPage from '../../layouts/JoinPage.astro';
 import Banner from '../../components/join/Banner.astro';
 import Mark from '../../components/join/Mark.astro';
 ---
-<JoinPage title="Your place is ready" path="/join/accept" journey="accept">
+<JoinPage title="Accept my place" path="/join/accept" journey="accept">
   <section class="wl-card" data-state="ask" hidden>
     <Mark small />
-    <p class="wl-pill">Your place is ready</p>
     <h1 class="wl-title" tabindex="-1">Welcome to GetMine.</h1>
-    <p class="wl-intro"><span data-until hidden>Your place is reserved until <strong></strong>. </span>Accept your invitation to get started.</p>
+    <p class="wl-intro">Accept your invitation to get started.</p>
     <Banner />
     <div class="wl-actions"><button class="wl-btn" type="button" data-act>Accept my place</button></div>
   </section>

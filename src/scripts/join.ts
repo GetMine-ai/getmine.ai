@@ -10,13 +10,14 @@
  */
 import { apiConfigured, apiOrigin } from '../data/api';
 import { findCountry, matchCountries } from '../data/countries';
+import { acceptAnswer, beforeThePress, confirmAnswer, leaveAnswer } from './joinAnswers';
 
 const main = document.querySelector<HTMLElement>('[data-journey]')!;
 const one = <T extends HTMLElement>(selector: string, within: ParentNode = main) =>
   within.querySelector<T>(selector)!;
 const all = (selector: string) => main.querySelectorAll<HTMLElement>(selector);
 
-type Link = Partial<Record<'invitation' | 'token' | 'state' | 'until' | 'from', string>>;
+type Link = Partial<Record<'invitation' | 'token' | 'from', string>>;
 
 function readLink(): Link {
   if (window.location.hash.length > 1) {
@@ -360,12 +361,10 @@ function startCountry(input: HTMLInputElement, list: HTMLElement) {
 
 // ---- a confirmed email ----
 
-function showConfirmed(state: string, details: Record<string, unknown> = {}) {
+function showConfirmed(details: Record<string, unknown>) {
+  const state = confirmAnswer(details);
   const priority = state === 'priority' || state === 'upgraded';
-  if (state !== 'standard' && !priority) {
-    show(['already', 'ready', 'manual_review'].includes(state) ? state : 'invalid');
-    return;
-  }
+  if (state !== 'standard' && !priority) { show(state); return; }
   const on: Record<string, boolean> = {
     standard: !priority, priority, upgraded: state === 'upgraded', granted: state === 'priority',
   };
@@ -420,30 +419,19 @@ async function spend(path: string) {
 
 function startConfirm() {
   press(one('[data-act]'), async () => {
-    const { answer } = await spend('/onboarding/verify');
-    const { outcome } = answer;
-    if (outcome === 'expired') show('expired');
-    else if (outcome !== 'waiting') showConfirmed(String(outcome), answer);
-    else showConfirmed(answer.upgraded ? 'upgraded' : answer.priority ? 'priority' : 'standard', answer);
+    showConfirmed((await spend('/onboarding/verify')).answer);
   });
   press(one('[data-renew]'), async () => {
     const { ok } = await spend('/onboarding/verify/resend');
-    if (ok) show('sent');
-    else showConfirmed('invalid');
+    show(ok ? 'sent' : 'invalid');
   });
 }
 
 function startAccept() {
-  const until = new Date(Number(link.until));
-  if (link.until && !Number.isNaN(until.getTime())) {
-    one('[data-until] strong').textContent = until.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'Europe/London' });
-    one('[data-until]').hidden = false;
-  }
   press(one('[data-act]'), async () => {
     const { answer } = await spend('/api/v1/onboarding/offer/accept');
-    if (answer.state === 'queued') { show('expired'); return; }
-    // `installed`: GetMine already has the place. No state: the link names no one.
-    if (answer.state !== 'accepted') { show('invalid'); return; }
+    const state = acceptAnswer(answer);
+    if (state !== 'accepted') { show(state); return; }
     // The server's own download link, never the site's installers: it hands out the ones
     // meant for a person with a code. `p` picks the computer.
     all('[data-platform]').forEach((button) => {
@@ -464,18 +452,16 @@ function startAccept() {
 
 function startLeave() {
   press(one('[data-act]'), async () => {
-    const { ok, answer } = await spend('/api/v1/onboarding/withdraw');
-    show(ok ? 'left' : answer.error === 'waiting_in_app' ? 'waiting_in_app' : 'invalid');
+    show(leaveAnswer((await spend('/api/v1/onboarding/withdraw')).answer));
   });
 }
 
 startShare();
 const journey = main.dataset.journey;
 if (journey === 'form') void startForm();
-else if (journey === 'confirmed') showConfirmed(link.state ?? '');
 else {
   if (journey === 'confirm') startConfirm();
   else if (journey === 'accept') startAccept();
   else startLeave();
-  show(link.token ? 'ask' : 'invalid');
+  show(beforeThePress(link.token));
 }

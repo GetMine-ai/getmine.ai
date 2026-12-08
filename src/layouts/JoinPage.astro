@@ -13,7 +13,7 @@ interface Props {
   title: string;
   path: string;
   /** Which of the script's journeys this page runs. */
-  journey?: 'form' | 'confirm' | 'confirmed' | 'accept' | 'leave';
+  journey?: 'form' | 'confirm' | 'accept' | 'leave';
   fixed?: boolean;
 }
 const { title, path, journey, fixed = false } = Astro.props;
