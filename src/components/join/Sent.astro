@@ -1,0 +1,26 @@
+---
+// Check your email. The address is shown when the person typed it on this page;
+// a link replaced from an email carries none.
+import Halo from './Halo.astro';
+import Icon from './Icon.astro';
+import Banner from './Banner.astro';
+interface Props { typed?: boolean; }
+const { typed = false } = Astro.props;
+---
+<section class="wl-card" data-state="sent" hidden>
+  <Halo icon="mail" />
+  <h1 class="wl-title" tabindex="-1">Check your email</h1>
+  {typed
+    ? <p class="wl-intro">Open the link we sent to<br /><span class="wl-address" data-address></span></p>
+    : <p class="wl-intro">Open the link we sent you.</p>}
+  {typed && (
+    <Fragment>
+      <div class="wl-alert" role="status"><div class="wl-banner is-ok" data-resent hidden><Icon name="tick" /><span>Sent again.</span></div></div>
+      <Banner />
+      <div class="wl-actions">
+        <button class="wl-btn wl-btn--outline" type="button" data-resend><Icon name="again" /><span data-resend-label>Send again</span></button>
+        <button class="wl-link" type="button" data-different>Use a different email</button>
+      </div>
+    </Fragment>
+  )}
+</section>

@@ -1,0 +1,24 @@
+---
+// The closing band's lifeline (DownloadCta.astro, the same fixed row), along the
+// foot of the card. Decorative.
+const palette = ['#4a7de0', '#4a7de0', '#4a7de0', '#1dbfb0', '#1dbfb0', '#5a8f2f'];
+let seed = 630;
+const rand = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+const bars: { x: number; h: number; c: string }[] = [];
+for (let x = 12; x < 1188; x += [20, 24, 28, 32, 36][Math.floor(rand() * 5)]) {
+  const tier = Math.floor(rand() * 4);
+  const h = tier < 2 ? 10 + rand() * 16 : tier === 2 ? 24 + rand() * 22 : 42 + rand() * 26;
+  bars.push({ x, h: Math.round(h), c: palette[Math.floor(rand() * palette.length)] });
+}
+---
+<div class="wl-strip" aria-hidden="true">
+  <svg viewBox="0 0 1200 84" preserveAspectRatio="xMidYMax slice">
+    {bars.map((b) => (
+      <g>
+        <rect x={b.x} y={82 - b.h} width="2.5" height={b.h} rx="1.2" fill={b.c} opacity="0.8" />
+        <circle cx={b.x + 1.25} cy={82 - b.h} r="4.5" fill={b.c} />
+      </g>
+    ))}
+    <rect x="0" y="82" width="1200" height="1.5" fill="rgb(232 250 248 / 14%)" />
+  </svg>
+</div>

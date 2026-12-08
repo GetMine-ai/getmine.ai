@@ -1,0 +1,10 @@
+---
+// Where the server's own confirmation page may send the browser on to, with
+// nothing personal in the address: /join/confirmed#state=standard, priority,
+// upgraded, already, ready or manual_review.
+import JoinPage from '../../layouts/JoinPage.astro';
+import Confirmed from '../../components/join/Confirmed.astro';
+---
+<JoinPage title="Email confirmed" path="/join/confirmed" journey="confirmed">
+  <Confirmed />
+</JoinPage>

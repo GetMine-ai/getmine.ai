@@ -1,0 +1,30 @@
+---
+// Opened from a waiting-list email: /join/leave#token=<token>. Opening it changes
+// nothing; the button leaves.
+import JoinPage from '../../layouts/JoinPage.astro';
+import Banner from '../../components/join/Banner.astro';
+import Mark from '../../components/join/Mark.astro';
+---
+<JoinPage title="Leave the waiting list" path="/join/leave" journey="leave">
+  <section class="wl-card" data-state="ask" hidden>
+    <Mark small />
+    <h1 class="wl-title" tabindex="-1">Leave the waiting list?</h1>
+    <p class="wl-intro">We’ll remove your place and stop waiting-list emails. This does not close an existing GetMine account.</p>
+    <Banner />
+    <div class="wl-actions"><button class="wl-btn" type="button" data-act>Leave the waiting list</button></div>
+  </section>
+  <section class="wl-card" data-state="left" hidden>
+    <Mark small />
+    <h1 class="wl-title" tabindex="-1">You’ve left the waiting list.</h1>
+  </section>
+  <section class="wl-card" data-state="waiting_in_app" hidden>
+    <Mark small />
+    <h1 class="wl-title" tabindex="-1">You’re waiting in GetMine.</h1>
+    <p class="wl-intro">To leave, open GetMine on your computer.</p>
+  </section>
+  <section class="wl-card" data-state="invalid" hidden>
+    <Mark small />
+    <h1 class="wl-title" tabindex="-1">There’s nothing more to do here.</h1>
+    <p class="wl-intro">This link may have expired or already been used.</p>
+  </section>
+</JoinPage>

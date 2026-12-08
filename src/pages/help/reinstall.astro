@@ -1,0 +1,17 @@
+---
+// For members, while the download page is the waiting-list form: the installers
+// alone, with no way to sign up. The server decides who GetMine opens for.
+import JoinPage from '../../layouts/JoinPage.astro';
+import Installers from '../../components/join/Installers.astro';
+import Mark from '../../components/join/Mark.astro';
+import { builds } from '../../data/builds';
+---
+<JoinPage title="Reinstall help" path="/help/reinstall" fixed>
+  <section class="wl-card">
+    <Mark small />
+    <h1 class="wl-title">Reinstall GetMine</h1>
+    <p class="wl-intro">Already have GetMine? Download it again on your computer.</p>
+    <div class="wl-actions" data-desktop-download><Installers {builds} /></div>
+    <p class="wl-quiet"><a href="mailto:hello@getmine.ai">hello@getmine.ai</a></p>
+  </section>
+</JoinPage>

@@ -1,0 +1,5 @@
+---
+import Icon from './Icon.astro';
+interface Props { icon: 'mail' | 'shield' | 'clock'; }
+---
+<div class="wl-halo" aria-hidden="true"><span class="wl-disc"><Icon name={Astro.props.icon} /></span></div>

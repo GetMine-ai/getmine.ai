@@ -1,0 +1,97 @@
+---
+// The one sign-up form (docs of the waiting list: getmine-server docs/ONBOARDING.md).
+//   /join                        the waiting list
+//   /join?partner=<slug>         a partner's link
+//   /join#invitation=<token>     a member's priority invitation: in the fragment,
+//                                which no server or log sees
+//   /join#from=beta              sent on from the old download page
+// While the door is `download` this page sends people on to the ordinary way in.
+import JoinPage from '../layouts/JoinPage.astro';
+import Banner from '../components/join/Banner.astro';
+import Halo from '../components/join/Halo.astro';
+import Icon from '../components/join/Icon.astro';
+import Lifeline from '../components/join/Lifeline.astro';
+import Sent from '../components/join/Sent.astro';
+
+const names = [
+  { id: 'firstName', label: 'First name', autocomplete: 'given-name' },
+  { id: 'lastName', label: 'Last name', autocomplete: 'family-name' },
+] as const;
+---
+<JoinPage title="Join the waiting list" path="/join" journey="form">
+  <section class="wl-card" data-state="form" hidden>
+    <div class="wl-head" data-offer="standard">
+      <h1 class="wl-title" tabindex="-1">Join the waiting list</h1>
+      <p class="wl-intro wl-warm"><span data-intro="join">We’re welcoming people a few at a time. Join, and we’ll email you when your place is ready.</span><span data-intro="beta" hidden>GetMine now opens by invitation. Join the list, and we’ll email you when your place is ready.</span></p>
+      <p class="wl-intro" data-no-priority hidden>You can still join the GetMine waiting list without priority.</p>
+    </div>
+    <div class="wl-head" data-offer="member" hidden>
+      <p class="wl-pill">Priority invitation</p>
+      <h1 class="wl-title" tabindex="-1">You’ve been invited to GetMine.</h1>
+      <p class="wl-intro wl-warm">You’ve received one of a member’s five priority invitations. Join the priority waiting list to meet Mina.</p>
+      <p class="wl-intro wl-soft">We’ll email you when your place is ready.</p>
+    </div>
+    <div class="wl-head" data-offer="partner" hidden>
+      <p class="wl-pill">Priority through <span data-partner></span></p>
+      <h1 class="wl-title" tabindex="-1">Meet Mina through <span data-partner></span>.</h1>
+      <p class="wl-intro wl-warm">Join the GetMine priority waiting list through <span data-partner></span>. We’ll email you when your place is ready.</p>
+    </div>
+
+    <Banner />
+
+    <form class="wl-form" novalidate data-form>
+      <div class="wl-row">
+        {names.map(({ id, label, autocomplete }) => (
+          <div class="wl-field">
+            <label for={id}>{label}</label>
+            <div class="wl-input">
+              <Icon name="person" class="lead" />
+              <input id={id} name={id} type="text" {autocomplete} autocapitalize="words" maxlength="60" required aria-describedby={`${id}-error`} />
+              <span class="ok" aria-hidden="true"><Icon name="tick" /></span>
+            </div>
+            <p class="wl-error" id={`${id}-error`} hidden><Icon name="alert" /><span></span></p>
+          </div>
+        ))}
+      </div>
+      <div class="wl-field">
+        <label for="email">Email address</label>
+        <div class="wl-input">
+          <Icon name="mail" class="lead" />
+          <input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="name@example.com" maxlength="254" required aria-describedby="email-error" />
+          <span class="ok" aria-hidden="true"><Icon name="tick" /></span>
+        </div>
+        <p class="wl-error" id="email-error" hidden><Icon name="alert" /><span></span></p>
+      </div>
+      <div class="wl-field">
+        <label for="country">Country of residence</label>
+        <div class="wl-combo">
+          <div class="wl-input">
+            <Icon name="globe" class="lead globe" />
+            <Icon name="search" class="lead search" />
+            <input id="country" name="country" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="country-list" autocomplete="country-name" spellcheck="false" placeholder="Start typing your country" required aria-describedby="country-error" />
+            <Icon name="down" class="trail" />
+          </div>
+          <ul class="wl-list" id="country-list" role="listbox" aria-label="Country of residence" hidden></ul>
+        </div>
+        <p class="wl-error" id="country-error" hidden><Icon name="alert" /><span></span></p>
+      </div>
+      <div class="wl-field">
+        <label class="wl-check"><input id="adult" name="adult" type="checkbox" autocomplete="off" required aria-describedby="adult-error" />I’m 18 or over.</label>
+        <p class="wl-error" id="adult-error" hidden><Icon name="alert" /><span></span></p>
+      </div>
+      <button class="wl-btn wl-go" type="submit"><span data-submit-label>Join the waiting list</span><span class="arrow" aria-hidden="true">→</span></button>
+      <p class="wl-notes"><a class="wl-link" href="/privacy" target="_blank" rel="noopener">How we use your details</a></p>
+    </form>
+    <p class="wl-quiet">Already have GetMine? <a href="/help/reinstall">Reinstall help</a></p>
+    <Lifeline />
+  </section>
+
+  <section class="wl-card" data-state="used" hidden>
+    <Halo icon="clock" />
+    <h1 class="wl-title" tabindex="-1">This invitation has already been used.</h1>
+    <p class="wl-intro">You can still join the GetMine waiting list without priority.</p>
+    <div class="wl-actions"><button class="wl-btn" type="button" data-standard>Join the waiting list</button></div>
+  </section>
+
+  <Sent typed />
+</JoinPage>

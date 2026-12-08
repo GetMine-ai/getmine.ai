@@ -1,0 +1,32 @@
+---
+// The /beta page's invite card and panel (Download.astro, InviteFriend.astro) for
+// someone who is waiting: they share the plain address of the form, which gives
+// no priority. Only members issue priority invitations.
+const url = 'https://getmine.ai/join';
+const title = 'Join me on the GetMine waiting list';
+const email = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`;
+---
+<section class="wl-share" aria-labelledby="share-heading">
+  <svg class="wl-share-icon" viewBox="0 0 44 44" aria-hidden="true">
+    <circle cx="16" cy="13" r="6"></circle>
+    <circle cx="30.5" cy="15" r="4.5"></circle>
+    <path d="M4.5 36v-3.5a11.5 11.5 0 0 1 23 0V36M27.5 25.5a9 9 0 0 1 12 8.5v2"></path>
+  </svg>
+  <h2 id="share-heading">Know someone who should own their health data?</h2>
+  <button class="wl-share-open" type="button" aria-haspopup="dialog" data-share-open>Share the waiting list <span aria-hidden="true">→</span></button>
+</section>
+
+<dialog class="wl-dialog" aria-labelledby="share-title" data-share>
+  <button class="wl-dialog-close" type="button" aria-label="Close" data-share-close><span aria-hidden="true">×</span></button>
+  <h2 id="share-title">Share the waiting list</h2>
+  <p>Share the waiting list with someone who’d love Mina.</p>
+  <div class="wl-preview">
+    <img src="/invite-assets/link-preview.png" alt="Mina" width="80" height="80" loading="lazy" />
+    <div><strong>{title}</strong><p>Meet Mina, your personal health companion. Join the waiting list and we’ll email you when your place is ready.</p><small>getmine.ai/join</small></div>
+  </div>
+  <div class="wl-dialog-actions">
+    <button class="wl-btn wl-btn--small" type="button" data-share-copy={url}>Copy link</button>
+    <a class="wl-btn wl-btn--small wl-btn--ghost" href={email}>Email a friend</a>
+  </div>
+  <p class="wl-dialog-status" role="status" data-share-status></p>
+</dialog>
