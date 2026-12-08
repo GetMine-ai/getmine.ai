@@ -73,7 +73,7 @@ test('every page with a joining button asks the door, and no other page does', (
   }
 });
 
-test('the waiting list pages stay out of search, and only emailed links offer PKB’s installers', () => {
+test('the waiting list pages stay out of search, and the accept page carries no installer of its own', () => {
   const sitemap = read('dist/sitemap-0.xml');
   assert.ok(!/getmine\.ai\/(?:join|help)/.test(sitemap));
   for (const page of ['join', 'join/confirm', 'join/confirmed', 'join/accept', 'join/leave', 'help/reinstall']) {
@@ -84,7 +84,7 @@ test('the waiting list pages stay out of search, and only emailed links offer PK
   }
   assert.equal(read('dist/join/index.html'), read('dist/join.html'));
   const accept = read('dist/join/accept.html');
-  for (const build of [builds.mac, builds.windows, pkbBuilds.mac, pkbBuilds.windows]) assert.ok(accept.includes(build.url));
+  for (const build of [builds.mac, builds.windows, pkbBuilds.mac, pkbBuilds.windows]) assert.ok(!accept.includes(build.url));
   const reinstall = read('dist/help/reinstall.html');
   assert.ok(reinstall.includes(builds.mac.url) && !reinstall.includes(pkbBuilds.mac.url));
 });

@@ -69,6 +69,9 @@ function say(text = '', title = '') {
 }
 const OFFLINE = 'You’re currently offline.';
 const WENT_WRONG = 'Something went wrong. Please try again.';
+const TRY_LATER = 'Please try again later.';
+/** A server that asked us to slow down. */
+class Busy extends Error {}
 
 /** Run one press at a time. The button keeps its focus while it works. */
 function press(button: HTMLElement, action: () => Promise<void>) {
@@ -78,8 +81,8 @@ function press(button: HTMLElement, action: () => Promise<void>) {
     say();
     try {
       await action();
-    } catch {
-      if (navigator.onLine) say(WENT_WRONG);
+    } catch (error) {
+      if (navigator.onLine) say(error instanceof Busy ? TRY_LATER : WENT_WRONG);
       else say('', OFFLINE);
     } finally {
       button.removeAttribute('aria-disabled');
@@ -89,7 +92,6 @@ function press(button: HTMLElement, action: () => Promise<void>) {
 
 // ---- /join ----
 
-const PARTNERS: Readonly<Record<string, string>> = { pkb: 'Patients Know Best' };
 /** As long as the page waits before it shows the ordinary form. */
 const ANSWER_MS = 2_000;
 /** The server sends one email a minute to an address: sooner, "Sent again." would be untrue. */
@@ -153,7 +155,7 @@ async function startForm() {
   startCountry(field('country'), one('#country-list', form));
 
   // ---- sending ----
-  type Sent = 'sent' | 'closed' | 'ineligible' | 'unsent' | 'failed' | 'offline';
+  type Sent = 'sent' | 'closed' | 'ineligible' | 'unsent' | 'later' | 'failed' | 'offline';
   const send = async (): Promise<Sent> => {
     if (!navigator.onLine) return 'offline';
     try {
@@ -167,6 +169,7 @@ async function startForm() {
       });
       if (status === 202) return 'sent';
       if (status === 409) return 'closed';
+      if (status === 429) return 'later';
       if (answer.error === 'email_not_eligible') return 'ineligible';
       return answer.error === 'email_unavailable' ? 'unsent' : 'failed';
     } catch {
@@ -176,7 +179,7 @@ async function startForm() {
   const sayFailure = (result: Sent) => {
     if (result === 'offline') say('Your details are still on this page. Reconnect to finish joining.', OFFLINE);
     else if (result === 'unsent') say('Your details are saved. Try again to receive your confirmation link.', 'We couldn’t send your email just now.');
-    else say(WENT_WRONG);
+    else say(result === 'later' ? TRY_LATER : WENT_WRONG);
   };
 
   let busy = false;
@@ -259,8 +262,8 @@ async function startForm() {
   if (await closed().catch(() => false)) { sendOn(); return; }
   const checked = await check;
   if (checked?.ok && checked.answer.status === 'valid') {
-    const slug = String(checked.answer.partner ?? offer.partner ?? '');
-    all('[data-partner]').forEach((name) => { name.textContent = PARTNERS[slug] ?? slug; });
+    const partnerName = String(checked.answer.name ?? offer.partner ?? '');
+    all('[data-partner]').forEach((name) => { name.textContent = partnerName; });
     showOffer(offer.invitation ? 'member' : 'partner');
   } else if (checked?.ok && checked.answer.status === 'used') {
     show('used');
@@ -408,7 +411,8 @@ function startShare() {
 /** Busy or not ready says nothing about the link: the person presses again. */
 async function spend(path: string) {
   const result = await ask(path, { token: link.token });
-  if (result.status === 429 || result.status >= 500) throw new Error('try again');
+  if (result.status === 429) throw new Busy();
+  if (result.status >= 500) throw new Error('try again');
   return result;
 }
 
@@ -434,9 +438,17 @@ function startAccept() {
     one('[data-until]').hidden = false;
   }
   press(one('[data-act]'), async () => {
-    const { ok, answer } = await spend('/api/v1/onboarding/offer/accept');
-    if (answer.state === 'queued' || answer.state === 'expired') { show('expired'); return; }
-    if (!ok || !['activation_ready', 'accepted'].includes(String(answer.state))) { show('invalid'); return; }
+    const { answer } = await spend('/api/v1/onboarding/offer/accept');
+    if (answer.state === 'queued') { show('expired'); return; }
+    // `installed`: GetMine already has the place. No state: the link names no one.
+    if (answer.state !== 'accepted') { show('invalid'); return; }
+    // The server's own download link, never the site's installers: it hands out the ones
+    // meant for a person with a code. `p` picks the computer.
+    all('[data-platform]').forEach((button) => {
+      const download = new URL(String(answer.download));
+      download.searchParams.set('p', button.dataset.platform!);
+      (button as HTMLAnchorElement).href = download.href;
+    });
     const pkb = answer.source === 'partner:pkb';
     all('[data-source]').forEach((block) => { block.hidden = (block.dataset.source === 'pkb') !== pkb; });
     // The code in the email, shown again. It stays on this page and is kept nowhere.

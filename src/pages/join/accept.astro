@@ -4,9 +4,7 @@
 // accepts nothing; the button does.
 import JoinPage from '../../layouts/JoinPage.astro';
 import Banner from '../../components/join/Banner.astro';
-import Installers from '../../components/join/Installers.astro';
 import Mark from '../../components/join/Mark.astro';
-import { builds, pkbBuilds } from '../../data/builds';
 ---
 <JoinPage title="Your place is ready" path="/join/accept" journey="accept">
   <section class="wl-card" data-state="ask" hidden>
@@ -21,15 +19,12 @@ import { builds, pkbBuilds } from '../../data/builds';
   <section class="wl-card" data-state="accepted" hidden>
     <Mark small />
     <h1 class="wl-title" tabindex="-1">Set up your vault on your computer.</h1>
-    <div class="wl-download" data-source="standard">
-      <p class="wl-intro">Download GetMine, then type the activation code from your email.</p>
-      <p class="wl-code" data-code hidden></p>
-      <div class="wl-actions"><Installers {builds} /></div>
-    </div>
-    <div class="wl-download" data-source="pkb" hidden>
-      <p class="wl-intro">Download GetMine. In GetMine, choose “I have an activation code”, then enter your code.</p>
-      <p class="wl-code" data-code hidden></p>
-      <div class="wl-actions"><Installers builds={pkbBuilds} /></div>
+    <p class="wl-intro" data-source="standard">Download GetMine, then type the activation code from your email.</p>
+    <p class="wl-intro" data-source="pkb" hidden>Download GetMine. In GetMine, choose “I have an activation code”, then enter your code.</p>
+    <p class="wl-code" data-code hidden></p>
+    <div class="wl-actions">
+      <a class="wl-btn" data-platform="mac">Download for Mac</a>
+      <a class="wl-btn wl-btn--outline" data-platform="windows">Download for Windows</a>
     </div>
   </section>
 

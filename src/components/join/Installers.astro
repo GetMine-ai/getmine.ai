@@ -1,7 +1,0 @@
----
-import type { BuildInfo } from '../../data/builds';
-interface Props { builds: { mac: BuildInfo; windows: BuildInfo }; }
-const { builds } = Astro.props;
----
-<a class="wl-btn" href={builds.mac.url} download={builds.mac.filename}>Download for Mac</a>
-<a class="wl-btn wl-btn--outline" href={builds.windows.url} download={builds.windows.filename}>Download for Windows</a>
