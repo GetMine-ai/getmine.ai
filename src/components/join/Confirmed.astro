@@ -10,6 +10,7 @@ import ShareWaitingList from './ShareWaitingList.astro';
   <Mark />
   <p class="wl-ok"><b><Icon name="tick" /></b><span>Email confirmed<span data-for="priority"> · Priority</span></span></p>
   <h1 class="wl-title wl-big" tabindex="-1"><span data-for="standard">You’re on the waiting list.</span><span data-for="priority">You’re on the priority waiting list.</span></h1>
+  <p class="wl-welcome" data-spent hidden>This invitation has already been used.</p>
   <p class="wl-welcome">Thank you<span data-name hidden>, <span class="nm"></span></span>. <span data-for="standard">Mina can’t wait to meet you.</span><span data-for="priority"><span data-for="granted">Your priority invitation is confirmed.</span><span data-for="upgraded">Your place now has priority. Your original signup date is kept.</span></span></p>
   <p class="wl-verified" data-email hidden><Icon name="mail" /><span></span></p>
   <section class="wl-next" aria-labelledby="next-title">

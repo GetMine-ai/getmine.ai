@@ -370,6 +370,8 @@ function showConfirmed(state: string, details: Record<string, unknown> = {}) {
     standard: !priority, priority, upgraded: state === 'upgraded', granted: state === 'priority',
   };
   all('[data-for]').forEach((part) => { part.hidden = !on[part.dataset.for!]; });
+  // Someone else confirmed with the same invitation first: this person joined without it.
+  one('[data-spent]').hidden = priority || details.invitation !== 'used';
   if (typeof details.firstName === 'string') {
     one('[data-name] .nm').textContent = details.firstName;
     one('[data-name]').hidden = false;
