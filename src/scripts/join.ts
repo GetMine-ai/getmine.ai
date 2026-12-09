@@ -10,7 +10,7 @@
  */
 import { apiConfigured, apiOrigin } from '../data/api';
 import { findCountry, matchCountries } from '../data/countries';
-import { acceptAnswer, beforeThePress, confirmAnswer, leaveAnswer } from './joinAnswers';
+import { acceptAnswer, beforeThePress, confirmAnswer, leaveAnswer, offerAnswer } from './joinAnswers';
 
 const main = document.querySelector<HTMLElement>('[data-journey]')!;
 const one = <T extends HTMLElement>(selector: string, within: ParentNode = main) =>
@@ -427,6 +427,19 @@ function startConfirm() {
   });
 }
 
+/** Fills the accept page in from the server. Not read, the page stays neutral. */
+async function readOffer() {
+  const { answer } = await ask('/api/v1/onboarding/offer', { token: link.token });
+  // Pressed meanwhile: the press has its own answer.
+  if (shown !== 'ask') return;
+  const { state, firstName, until } = offerAnswer(answer);
+  if (state !== 'ready') { show(state); return; }
+  one('[data-ready]').hidden = false;
+  one('[data-name]').textContent = firstName ? `, ${firstName}` : '';
+  one('[data-until] span').textContent = until ?? '';
+  one('[data-until]').hidden = !until;
+}
+
 function startAccept() {
   press(one('[data-act]'), async () => {
     const { answer } = await spend('/api/v1/onboarding/offer/accept');
@@ -464,4 +477,5 @@ else {
   else if (journey === 'accept') startAccept();
   else startLeave();
   show(beforeThePress(link.token));
+  if (journey === 'accept' && link.token) void readOffer().catch(() => undefined);
 }

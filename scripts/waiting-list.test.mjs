@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { builds, pkbBuilds } from '../src/data/builds.ts';
-import { acceptAnswer, beforeThePress, confirmAnswer, leaveAnswer } from '../src/scripts/joinAnswers.ts';
+import { acceptAnswer, beforeThePress, confirmAnswer, leaveAnswer, offerAnswer } from '../src/scripts/joinAnswers.ts';
 import { countries, findCountry, matchCountries } from '../src/data/countries.ts';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -105,7 +105,8 @@ test('an address alone never says someone has a place, priority, accepted or lef
     const states = html.match(/<section\b[^>]*data-state=[^>]*>/g);
     assert.ok(states.length > 2 && states.every((state) => /\shidden\b/.test(state)), page);
     const ask = html.match(/<section\b[^>]*data-state="ask"[^>]*>([\s\S]*?)<\/section>/)[1];
-    const words = ask.replace(/<div class="wl-celebrate[\s\S]*?<\/div>/, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const words = ask.replace(/<div class="wl-celebrate[\s\S]*?<\/div>/, '')
+      .replace(/<p\b[^>]*data-ready hidden[^>]*>[^<]*<\/p>/, '').replace(/<span\b[^>]*data-until hidden[^>]*>.*?<span[^>]*><\/span>\. ?<\/span>/, '').replace(/<span\b[^>]*data-name[^>]*><\/span>/, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
     assert.equal(words, says, page);
   }
   // The one thing read from a link beside its token and invitation is which form it came from.
@@ -121,6 +122,15 @@ test('only the server’s own answer states a result; anything else is the neutr
   assert.equal(confirmAnswer({ outcome: 'waiting', priority: true, upgraded: false }), 'priority');
   assert.equal(confirmAnswer({ outcome: 'waiting', priority: true, upgraded: true }), 'upgraded');
   for (const outcome of ['ready', 'manual_review', 'expired']) assert.equal(confirmAnswer({ outcome }), outcome);
+
+  const expiresAt = Date.UTC(2026, 11, 14, 23, 59, 59);
+  assert.deepEqual(offerAnswer({ state: 'offered', firstName: 'Alex', expiresAt }), { state: 'ready', firstName: 'Alex', until: '14 December' });
+  assert.deepEqual(offerAnswer({ state: 'accepted', firstName: 'Alex', expiresAt }), { state: 'ready', firstName: 'Alex', until: '' });
+  assert.equal(offerAnswer({ state: 'queued' }).state, 'expired');
+  for (const answer of [{ state: 'installed' }, { error: 'link_unavailable' }]) assert.equal(offerAnswer(answer).state, 'invalid');
+  for (const answer of [{}, { firstName: 'Alex', expiresAt }, { error: 'try_again_later' }, { error: 'onboarding_unavailable' }]) {
+    assert.deepEqual(offerAnswer(answer), { state: 'ask' });
+  }
 
   assert.equal(acceptAnswer({ state: 'accepted' }), 'accepted');
   assert.equal(acceptAnswer({ state: 'queued' }), 'expired');

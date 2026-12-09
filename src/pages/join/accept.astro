@@ -1,8 +1,8 @@
 ---
 // Opened from the "your place is ready" email: /join/accept#token=<token>. Opening
-// it accepts nothing; the button does. Until the server has answered, the page
-// states no place and no date: an address alone proves neither. (The link's
-// &until= is for the server's own page; the email says the date.)
+// it accepts nothing; the button does. The place, the name and the date come from
+// the server's answer to the token; until then, or without one, the page states
+// none of them: an address alone proves nothing.
 import JoinPage from '../../layouts/JoinPage.astro';
 import Banner from '../../components/join/Banner.astro';
 import Mark from '../../components/join/Mark.astro';
@@ -10,8 +10,9 @@ import Mark from '../../components/join/Mark.astro';
 <JoinPage title="Accept my place" path="/join/accept" journey="accept">
   <section class="wl-card" data-state="ask" hidden>
     <Mark small />
-    <h1 class="wl-title" tabindex="-1">Welcome to GetMine.</h1>
-    <p class="wl-intro">Accept your invitation to get started.</p>
+    <p class="wl-pill" data-ready hidden>Your place is ready</p>
+    <h1 class="wl-title" tabindex="-1">Welcome to GetMine<span data-name></span>.</h1>
+    <p class="wl-intro"><span data-until hidden>Your place is reserved until <span></span>. </span>Accept your invitation to get started.</p>
     <Banner />
     <div class="wl-actions"><button class="wl-btn" type="button" data-act>Accept my place</button></div>
   </section>

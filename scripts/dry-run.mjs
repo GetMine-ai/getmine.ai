@@ -46,7 +46,7 @@ const build = spawnSync('pnpm', ['exec', 'astro', 'build', '--outDir', out], {
 if (build.status !== 0) process.exit(build.status ?? 1);
 
 /** The calls the waiting list makes, and nothing else. */
-const CALLS = /^\/(?:api\/v1\/onboarding\/(?:availability|join|join\/offer|offer\/accept|withdraw)|onboarding\/verify(?:\/resend)?)$/;
+const CALLS = /^\/(?:api\/v1\/onboarding\/(?:availability|join|join\/offer|offer|offer\/accept|withdraw)|onboarding\/verify(?:\/resend)?)$/;
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif',
