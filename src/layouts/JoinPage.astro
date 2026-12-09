@@ -1,0 +1,55 @@
+---
+// The waiting list's pages (/join, the pages its emails open, and reinstall
+// help): the download page's card, holding one state at a time. Each state is a
+// <section data-state>; src/scripts/join.ts shows the right one and moves focus.
+// A page whose content never changes passes `fixed` and needs no script.
+// Not counted: the site endpoint knows no such page. Out of search results.
+import Base from './Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/waiting-list.css';
+
+interface Props {
+  title: string;
+  path: string;
+  /** Which of the script's journeys this page runs. */
+  journey?: 'form' | 'confirm' | 'accept' | 'leave';
+  fixed?: boolean;
+}
+const { title, path, journey, fixed = false } = Astro.props;
+const description = 'Meet Mina, your personal health companion. Join the waiting list.';
+---
+<Base
+  title={`${title} | GetMine.ai`}
+  {description}
+  ogDescription={description}
+  canonical={`https://getmine.ai${path}`}
+  noindex
+>
+  <Nav hideCta />
+  <main class="wl-page" data-journey={journey}>
+    <div class="wl-glow" aria-hidden="true"></div>
+    <svg class="wl-memory-line" viewBox="0 0 1600 300" aria-hidden="true">
+      <path d="M0 165 C175 35 295 285 465 165 S760 35 930 165 S1225 285 1400 165 S1545 80 1600 118" />
+      <circle cx="465" cy="165" r="6" />
+      <circle cx="930" cy="165" r="6" />
+      <circle cx="1400" cy="165" r="6" />
+    </svg>
+    <div class="wrap wl-wrap">
+      <div class="wl-panel" data-panel hidden={!fixed}>
+        <slot />
+      </div>
+      {!fixed && (
+        <noscript>
+          <div class="wl-panel"><div class="wl-card">
+            <p class="wl-intro">This page needs JavaScript.</p>
+            {journey === 'form' && <div class="wl-actions"><a class="wl-btn" href="/beta">Download GetMine</a></div>}
+          </div></div>
+        </noscript>
+      )}
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+{!fixed && <script>import '../scripts/join.ts';</script>}

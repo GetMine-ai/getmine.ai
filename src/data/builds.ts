@@ -6,7 +6,7 @@
  * release-link assertion refuses to approve a production flip while either
  * URL remains empty.
  *
- * WAVE-11 FILL, COMPLETED 16 OCT 2026 from the published assets (wave-11 = latest).
+ * WAVE-12 FILL, COMPLETED 25 NOV 2026 from the published assets (wave-12 = latest).
  * The moment the wave assets are published, fill:
  *   - sha256: the checksum of each published asset (shasum -a 256 <file>)
  *   - sizeMB: the asset size rounded to the nearest MB (0 hides the size line)
@@ -24,16 +24,16 @@ export interface BuildInfo {
 
 export const builds: { mac: BuildInfo; windows: BuildInfo } = {
   mac: {
-    url: 'https://github.com/GetMine-ai/releases/releases/download/wave-11/GetMine-Installer.pkg',
+    url: 'https://github.com/GetMine-ai/releases/releases/download/wave-12.patch-2/GetMine-Installer.pkg',
     version: 'GetMine-Installer', // see note below: must be a substring of the release identity
-    sizeMB: 175.0,
+    sizeMB: 185.0,
     filename: 'GetMine-Installer.pkg',
     minOs: 'macOS 14 or later',
     signedBy: 'GETMINE LTD',
-    sha256: 'a631e3d82da8c5a5aa6d9e6ab2d95b58359a063b69cd5dcc69fabeb2802f6c31',
+    sha256: 'd0010ec5d9ffb6ba256202c7aa93f9dac7dd42b1d1400567364159f90d82ccc8',
   },
   windows: {
-    url: 'https://github.com/GetMine-ai/releases/releases/download/wave-11/GetMine-Setup.exe',
+    url: 'https://github.com/GetMine-ai/releases/releases/download/wave-12.patch-2/GetMine-Setup.exe',
     version: 'GetMine-Setup', // see note below: must be a substring of the release identity
     sizeMB: 2.0,
     filename: 'GetMine-Setup.exe',
@@ -64,6 +64,29 @@ export const pkbBuilds: { mac: BuildInfo; windows: BuildInfo } = {
   mac: pkbCopy(builds.mac, 'GetMine-Installer-PKB.pkg'),
   windows: pkbCopy(builds.windows, 'GetMine-Setup-PKB.exe'),
 };
+
+/**
+ * GetMine on the Microsoft Store (the app repository's docs/MICROSOFT_STORE.md
+ * §5), which /beta's Windows card leads with: a Store install meets no
+ * SmartScreen warning. The listing is offered in the United Kingdom only, so the
+ * card keeps the installer beneath it.
+ *
+ * Every link to the listing carries a campaign ID (`cid`), one per route.
+ * Partner Center's acquisitions report counts Store page views and installs for
+ * each campaign, as totals only: the app never learns the campaign, so a Store
+ * install records its source from the setup's file name, and never as PKB's.
+ * Keep campaign IDs short and plain: Microsoft warns that another developer may
+ * see one.
+ */
+export const windowsStore = {
+  listing: 'https://apps.microsoft.com/detail/XP8CD805VSXPMT',
+  campaigns: {
+    beta: 'website',
+  },
+} as const;
+
+export const storeLink = (campaign: string): string =>
+  `${windowsStore.listing}?cid=${encodeURIComponent(campaign)}`;
 
 /*
  * Why `version` is not the wave tag (measured 1 Sep 2026, not assumed):

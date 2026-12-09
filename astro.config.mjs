@@ -21,11 +21,14 @@ export default defineConfig({
   build: { format: 'file' },
   integrations: [
     sitemap({
+      serialize: item => ({ ...item, url: item.url.replace(/\/website$/, '/website/') }),
       // /pkb is reached only through PKB's link (src/pages/pkb.astro).
       filter: (page) =>
         !/\/(?:invite|meet-mina)(?:\.html)?\/?$/.test(page) &&
         !page.endsWith('/download') &&
         !page.endsWith('/pkb') &&
+        // Reached through the site's own buttons and emailed links while the list is open.
+        !/\/(?:join|help)(?:\/|$)/.test(page) &&
         (pressPublished || !/\/press(\/|$)/.test(page)),
     }),
   ],

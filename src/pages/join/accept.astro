@@ -1,0 +1,49 @@
+---
+// Opened from the "your place is ready" email: /join/accept#token=<token>. Opening
+// it accepts nothing; the button does. The place, the name and the date come from
+// the server's answer to the token; until then, or without one, the page states
+// none of them: an address alone proves nothing.
+import JoinPage from '../../layouts/JoinPage.astro';
+import Banner from '../../components/join/Banner.astro';
+import Mark from '../../components/join/Mark.astro';
+---
+<JoinPage title="Accept my place" path="/join/accept" journey="accept">
+  <section class="wl-card" data-state="ask" hidden>
+    <Mark small />
+    <p class="wl-pill" data-ready hidden>Your place is ready</p>
+    <h1 class="wl-title" tabindex="-1">Welcome to GetMine<span data-name></span>.</h1>
+    <p class="wl-intro"><span data-until hidden>Your place is reserved until <span></span>. </span>Accept your invitation to get started.</p>
+    <Banner />
+    <div class="wl-actions"><button class="wl-btn" type="button" data-act>Accept my place</button></div>
+  </section>
+
+  <section class="wl-card" data-state="accepted" hidden>
+    <Mark small />
+    <h1 class="wl-title" tabindex="-1">Set up your vault on your computer.</h1>
+    <p class="wl-intro" data-source="standard">Download GetMine, then type the activation code from your email.</p>
+    <p class="wl-intro" data-source="pkb" hidden>Download GetMine. In GetMine, choose “I have an activation code”, then enter your code.</p>
+    <p class="wl-code" data-code hidden></p>
+    <div class="wl-actions">
+      <a class="wl-btn" data-platform="mac">Download for Mac</a>
+      <a class="wl-btn wl-btn--outline" data-platform="windows">Download for Windows</a>
+    </div>
+  </section>
+
+  <section class="wl-card" data-state="accepted-phone" hidden>
+    <Mark small />
+    <h1 class="wl-title" tabindex="-1">Your place is ready.</h1>
+    <p class="wl-intro">Open this email on your computer to set up GetMine.</p>
+  </section>
+
+  <section class="wl-card" data-state="expired" hidden>
+    <Mark small />
+    <h1 class="wl-title" tabindex="-1">Your invitation has expired.</h1>
+    <p class="wl-intro">You’re still on the waiting list, with your priority and signup date kept. We’ll email you when another place is ready.</p>
+  </section>
+
+  <section class="wl-card" data-state="invalid" hidden>
+    <Mark small />
+    <h1 class="wl-title" tabindex="-1">There’s nothing more to do here.</h1>
+    <p class="wl-intro">This link may have expired or already been used.</p>
+  </section>
+</JoinPage>

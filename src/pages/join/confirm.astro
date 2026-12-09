@@ -1,0 +1,26 @@
+---
+// Opened from the confirmation email: /join/confirm#token=<token>. Opening it
+// changes nothing, so a mail scanner cannot join for anyone; the button confirms.
+import JoinPage from '../../layouts/JoinPage.astro';
+import Banner from '../../components/join/Banner.astro';
+import Confirmed from '../../components/join/Confirmed.astro';
+import Halo from '../../components/join/Halo.astro';
+import Sent from '../../components/join/Sent.astro';
+---
+<JoinPage title="Confirm your email" path="/join/confirm" journey="confirm">
+  <section class="wl-card" data-state="ask" hidden>
+    <Halo icon="shield" />
+    <h1 class="wl-title" tabindex="-1">Confirm your email</h1>
+    <Banner />
+    <div class="wl-actions"><button class="wl-btn" type="button" data-act>Confirm my email</button></div>
+  </section>
+  <section class="wl-card" data-state="expired" hidden>
+    <Halo icon="clock" />
+    <h1 class="wl-title" tabindex="-1">This confirmation link has expired.</h1>
+    <p class="wl-intro">Your saved details are kept. Request a new link to confirm your email.</p>
+    <Banner />
+    <div class="wl-actions"><button class="wl-btn" type="button" data-renew>Send a new link</button></div>
+  </section>
+  <Confirmed />
+  <Sent />
+</JoinPage>
