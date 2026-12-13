@@ -1,4 +1,5 @@
 ---
+import { betaAllowance } from '../data/regulatory';
 // Patients Know Best's download page (PKB install tagging, ruled 6 Oct 2026).
 // PKB links here and nowhere else: never to the installer files. It is /beta,
 // word for word, handing out PKB's copies of the installers (pkbBuilds): the
@@ -22,7 +23,7 @@ import { pkbBuilds } from '../data/builds';
   page="beta"
   title="Download GetMine | Open Beta"
   ogTitle="Download GetMine — open beta"
-  description="Download the GetMine open beta for macOS or Windows. Your Health Vault lives on your own computer, with Mina AI included."
+  description={`Download the GetMine open beta for macOS or Windows. Your Health Vault lives on your own computer. ${betaAllowance}`}
   ogDescription="Download GetMine for macOS or Windows. One health vault on your own computer, with Mina to ask about it."
   canonical="https://getmine.ai/pkb"
   ogImage="https://getmine.ai/og-beta.png"

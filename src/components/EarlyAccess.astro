@@ -1,4 +1,5 @@
 ---
+import { betaCredits } from '../data/regulatory';
 import InviteFriend from './InviteFriend.astro';
 
 interface Props {
@@ -39,8 +40,7 @@ const { variant = 'close' } = Astro.props;
           <h1>Request beta access</h1>
           <p>Enter your email. We’ll send your download link when your wave opens.</p>
           <p class="form-secondary">
-            Free during the beta, with credit for Mina included. Top up in the app
-            if you need more.
+            {betaCredits}
           </p>
         </div>
 
