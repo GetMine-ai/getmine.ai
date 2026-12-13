@@ -4,9 +4,6 @@ import LegalPage from '../layouts/LegalPage.astro';
 import { privacyPolicy as policy } from '../data/regulatory';
 import { visitCounting as visitCountingCopy } from '../data/visitCounting';
 
-// Visit counting is one sentence at the end of "What we hold"'s first
-// paragraph (regulatory.ts); its turn-off link is the one piece of interface
-// wording, and lives in visitCounting.ts.
 ---
 <LegalPage page="privacy" title="Privacy policy | GetMine.ai" description="The GetMine privacy policy for the desktop app, getmine.ai website and Mina on WhatsApp." canonical="https://getmine.ai/privacy">
   <p class="page-eyebrow">Privacy</p>
@@ -15,8 +12,18 @@ import { visitCounting as visitCountingCopy } from '../data/visitCounting';
   <p class="policy-scope">{policy.scope}</p>
   <aside class="policy-summary"><strong>In short:</strong> {policy.summary.replace('In short: ', '')}</aside>
 
-  {[policy.beta, policy.vault, policy.mina].map((section) => (
-    <section class="page-section">
+  <nav class="contents" aria-label="Privacy policy sections">
+    <a href="#mina">Mina and AI</a>
+    <a href="#whatsapp">WhatsApp</a>
+    <a href="#sources">Connected records</a>
+    <a href="#visit-counting">{policy.holdings.heading}</a>
+    <a href="#leave">Leaving</a>
+    <a href="#providers">Providers</a>
+    <a href="#rights">{policy.rights.heading}</a>
+  </nav>
+
+  {Object.entries({ beta: policy.beta, vault: policy.vault, mina: policy.mina }).map(([id, section]) => (
+    <section class="page-section" id={id}>
       <h2>{section.heading}</h2>
       {section.paragraphs.map((paragraph) => <p set:html={linkify(paragraph)} />)}
     </section>
@@ -28,7 +35,7 @@ import { visitCounting as visitCountingCopy } from '../data/visitCounting';
     <p>{policy.whatsapp.policyIntro}<a href={policy.whatsapp.policyUrl}>{policy.whatsapp.policyLabel}</a>.</p>
   </section>
 
-  <section class="page-section">
+  <section class="page-section" id="sources">
     <h2>{policy.sources.heading}</h2>
     <ul>{policy.sources.bullets.map((item) => {
       const parts = item.split(policy.sources.googlePolicy.label);
@@ -38,19 +45,26 @@ import { visitCounting as visitCountingCopy } from '../data/visitCounting';
 
   <section class="page-section" id="visit-counting">
     <h2>{policy.holdings.heading}</h2>
-    <p>{policy.holdings.summaryParagraph} <a class="nowrap" href="/privacy?count=off#visit-counting">{visitCountingCopy.action}</a>.</p>
-    {policy.holdings.paragraphs.map((paragraph) => <p set:html={linkify(paragraph)} />)}
+    {policy.holdings.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    <p>{policy.holdings.website} <a href="/privacy?count=off#visit-counting">{visitCountingCopy.action}</a>.</p>
+    <p>{policy.holdings.whatsapp}</p>
+    <h3 id="leave">{policy.leaving.heading}</h3>
+    <p>{policy.leaving.body}</p>
   </section>
 
-  <section class="page-section">
+  <section class="page-section" id="providers">
+    <h2>{policy.providers.heading}</h2>
+    <p>{policy.providers.body}</p>
+  </section>
+
+  <section class="page-section" id="rights">
     <h2>{policy.rights.heading}</h2>
     {policy.rights.paragraphs.map((paragraph) => <p set:html={linkify(paragraph)} />)}
   </section>
 
   <aside class="controller-notice" set:html={linkify(policy.controller)} />
   <p class="policy-updated">
-    Last updated: {policy.lastUpdated} · {policy.organisation} ·
-    <a href="mailto:privacy@getmine.ai">privacy@getmine.ai</a>
+    Last updated: {policy.lastUpdated} · {policy.organisation}
   </p>
 </LegalPage>
 
@@ -143,7 +157,24 @@ import { visitCounting as visitCountingCopy } from '../data/visitCounting';
     border-top: 1px solid color-mix(in srgb, var(--cream) 18%, transparent);
   }
 
-  .policy-updated a {
-    color: var(--teal-deck);
+  .contents {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 18px;
+    margin-top: 1.35rem;
+    max-width: 42rem;
   }
+
+  .contents a {
+    color: var(--teal-deck);
+    padding: 7px 0;
+    text-underline-offset: 4px;
+  }
+
+  .page-section p, .page-section li { font-size: 1rem; }
+  .page-section h2 { font-size: 1.3rem; }
+  .page-section h3 { font-size: 1.05rem; margin: 1.5em 0 0.5em; }
+  [id] { scroll-margin-top: 2rem; }
+  :global(.page-inner a) { overflow-wrap: anywhere; }
+  :global(.page-inner a:focus-visible) { outline: 3px solid var(--orange); outline-offset: 4px; }
 </style>

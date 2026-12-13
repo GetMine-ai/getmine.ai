@@ -7,6 +7,8 @@
  * leaks before the partner's embargo lifts. Flipping it to true is the only
  * change needed on the morning of the announcement.
  */
+import { betaCredits } from './regulatory';
+
 export const pressPublished = true;
 
 export type ReleaseBlock =
@@ -78,7 +80,7 @@ export const releases: Release[] = [
       },
       {
         kind: 'p',
-        html: 'GetMine has been in open beta in the UK since 7 September 2026 for adults aged 18 and over, on Mac and Windows. It is free to download and includes an AI allowance, with optional paid top-ups for additional use. Users can leave the beta at any time and keep their vault. GetMine does not diagnose or provide medical advice.',
+        html: 'GetMine has been in open beta in the UK since 7 September 2026 for adults aged 18 and over, on Mac and Windows. It is free to download. ' + betaCredits + ' Users can leave the beta at any time and keep their vault. GetMine does not diagnose or provide medical advice.',
       },
       {
         kind: 'p',

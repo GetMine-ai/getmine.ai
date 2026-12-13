@@ -1,4 +1,5 @@
 ---
+import { betaAllowance } from '../data/regulatory';
 // Lifeline bars: a fixed, decorative row (same motif as the social banners).
 const palette = ['#4a7de0', '#4a7de0', '#4a7de0', '#1dbfb0', '#1dbfb0', '#5a8f2f'];
 let seed = 630;
@@ -14,7 +15,7 @@ for (let x = 12; x < 1188; x += [20, 24, 28, 32, 36][Math.floor(rand() * 5)]) {
   <div class="wrap">
     <p class="eyebrow">Open beta · Free to download</p>
     <h2 id="download-cta-title"><span>Your health.</span> <em>Your data.</em> <span class="rules">Your rules.</span></h2>
-    <p>Start your vault on your own computer, with Mina included.</p>
+    <p>Start your vault on your own computer. {betaAllowance}</p>
     <a class="primary-cta" data-desktop-download href="/beta">Download GetMine</a>
   </div>
   <svg class="lifeline" viewBox="0 0 1200 84" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
