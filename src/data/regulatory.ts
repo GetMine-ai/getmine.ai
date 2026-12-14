@@ -58,7 +58,7 @@ export const privacyPolicy = {
     ],
     policyIntro: 'WhatsApp’s own processing and retention are described in its ',
     policyLabel: 'Privacy Policy',
-    policyUrl: 'https://www.whatsapp.com/legal/privacy-policy-uk',
+    policyUrl: 'https://www.whatsapp.com/legal/privacy-policy',
   },
   sources: {
     heading: 'Sources you connect',
