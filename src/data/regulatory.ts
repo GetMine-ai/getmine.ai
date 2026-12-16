@@ -61,11 +61,9 @@ export const privacyPolicy = {
     policyUrl: 'https://www.whatsapp.com/legal/privacy-policy',
   },
   sources: {
-    heading: 'Sources you connect',
-    googlePolicy: { label: 'Google’s rules', url: 'https://developers.google.com/terms/api-services-user-data-policy' },
-    bullets: [
+    heading: 'Connected health and care records',
+    paragraphs: [
       'You can sync records from our partner Patients Know Best to your vault, including records from participating hospitals and clinics. Currently, GP records are available only from practices in England. We keep a secure key while you’re connected to Patients Know Best and a record of when you connect and disconnect. Disconnecting in GetMine removes the link to your Patients Know Best account.',
-      'Choose when to scan, which emails and attachments to save, and disconnect anytime. GetMine cannot send, change or delete your emails. For Gmail, we follow Google’s rules, including its Limited Use requirements.',
     ],
   },
   holdings: {
@@ -137,7 +135,7 @@ export const trustPage = {
     {
       heading: 'You set the terms',
       paragraphs: [
-        'You choose which sources to connect, and you can see them in the app. You can disconnect your email at any time, in the app. To sync your NHS record, you’ll usually need to sign in to Patients Know Best first. To withdraw your consent, leave the beta. Nothing more is sent after that, but an answer Mina has already given cannot be taken back.',
+        'You choose which sources to connect, and you can see them in the app. To sync your NHS record, you’ll usually need to sign in to Patients Know Best first. To withdraw your consent, leave the beta. Nothing more is sent after that, but an answer Mina has already given cannot be taken back.',
       ],
     },
     {
