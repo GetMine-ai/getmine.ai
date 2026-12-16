@@ -67,3 +67,6 @@ test('published aliases, social canonical and intrinsic illustration sizes survi
     assert.ok(tag.includes(`width="${width}"`) && tag.includes(`height="${height}"`), asset);
   }
 });
+
+// Run the policy publication checks on both main and develop.
+import './regulatory.test.mjs';

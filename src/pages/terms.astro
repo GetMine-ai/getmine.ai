@@ -1,27 +1,22 @@
 ---
 import { linkify } from '../scripts/linkify';
 import LegalPage from '../layouts/LegalPage.astro';
-import { termsPage } from '../data/regulatory';
+import { termsPage, updatedLabel, privacyLink } from '../data/regulatory';
 ---
 <LegalPage
   page="terms"
-  title="Terms | GetMine.ai"
-  description="Plain-English terms for using GetMine during the open beta."
+  title={termsPage.pageTitle}
+  description={termsPage.description}
   canonical="https://getmine.ai/terms"
 >
   <p class="page-eyebrow">{termsPage.eyebrow}</p>
   <h1 class="page-headline">{termsPage.title}</h1>
 
   <aside class="policy-summary">
-    <strong>The short version:</strong> {termsPage.summary}
+    <strong>{termsPage.summaryLabel}</strong> {termsPage.summary}
   </aside>
 
-  <p class="page-lead">
-    GetMine Ltd, England and Wales, company number 17070331. The
-    <a href="/privacy">privacy policy</a> governs everything about your data;
-    where these terms and the policy could be read differently, the policy
-    prevails.
-  </p>
+  <p class="page-lead">{termsPage.lead.beforeLink} <a href={privacyLink.url}>{privacyLink.label}</a> {termsPage.lead.afterLink}</p>
 
   {termsPage.sections.map((section) => (
     <section class="page-section">
@@ -31,8 +26,8 @@ import { termsPage } from '../data/regulatory';
   ))}
 
   <p class="policy-updated">
-    Last updated: {termsPage.lastUpdated} · {termsPage.organisation} ·
-    <a href="mailto:hello@getmine.ai">hello@getmine.ai</a>
+    {updatedLabel} {termsPage.lastUpdated} · {termsPage.organisation} ·
+    <a href={"mailto:" + termsPage.contact}>{termsPage.contact}</a>
   </p>
 </LegalPage>
 

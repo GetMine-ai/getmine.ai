@@ -3,29 +3,33 @@ export const betaUsage = `${betaAllowance} Credits are deducted based on your us
 export const betaTopUp = 'If you run out, you can top up.';
 export const betaCredits = `${betaUsage} ${betaTopUp}`;
 
-/**
- * The corresponding regulatory-pack refresh remains a separate pending task.
- *
- * THE regulatory content module — one repository feeding every interface (Sabine's
- * ruling, 29 Jul 2026).
- *
- * Canon chain: the ratified regulatory pack (Documents/PHR/Getmine/Legal, reviewed
- * with the advisory board) is the human source of truth; this module mirrors it;
- * the site's /privacy and /trust pages RENDER this module. Every other surface —
- * the desktop app (demo: src/lib/regulatory.ts privacyNotice/trustNotice), the
- * gateway's emails, Brevo templates — LINKS https://getmine.ai/privacy and
- * /trust and never restates the content. Change wording here (after it is ruled
- * in the pack), and every interface is current on the next deploy.
- */
+// Approved website wording and displayed dates for Privacy, Trust and Open Beta Terms.
+// Keep the regulatory pack in sync with this module. See docs/regulatory-changes.md.
+// Date decisions are per document. Keep the original publication date separate.
+export const updatedLabel = 'Last updated:';
+export const privacyLink = { label: 'privacy policy', url: '/privacy' } as const;
+
+export const visitCounting = {
+  url: '/privacy?count=off#visit-counting',
+  action: 'Turn this off for this browser',
+  status: 'Visit counting is off for this browser. Turn it back on.',
+} as const;
+
 export const privacyPolicy = {
+  pageTitle: 'Privacy policy | GetMine.ai',
+  description: 'The GetMine privacy policy for the desktop app, getmine.ai website and Mina on WhatsApp.',
+  contentsLabel: 'Privacy policy sections',
+  summaryLabel: 'In short:',
   title: 'Privacy policy',
+  eyebrow: 'Privacy',
+  navigation: { mina: 'Mina and AI', whatsapp: 'WhatsApp', leaving: 'Leaving', providers: 'Providers' },
   organisation: 'GetMine Ltd',
   version: 'Version 2.1',
   published: '27 July 2026',
   reviewStatus: '',
   scope: 'This policy covers the GetMine app, the getmine.ai website and Mina on WhatsApp.',
   summary:
-    'In short: your encrypted Health Vault stays on your computer. We keep no central copy of your vault, and we train no AI model on your health records. If you choose to use Mina on WhatsApp, the messages and files you exchange also pass through WhatsApp, as explained below. We hold only what we need to run the beta.',
+    'your encrypted Health Vault stays on your computer. We keep no central copy of your vault, and we train no AI model on your health records. If you choose to use Mina on WhatsApp, the messages and files you exchange also pass through WhatsApp, as explained below. We hold only what we need to run the beta.',
   beta: {
     heading: 'The beta, plainly',
     paragraphs: [
@@ -97,12 +101,21 @@ export const privacyPolicy = {
 
 
 export const trustPage = {
+  pageTitle: 'Trust & Security | GetMine.ai',
+  description: 'How GetMine approaches security today, what we are building toward, and what we do not yet claim.',
+  summaryLabel: 'The short version:',
   title: 'Your vault stays with you.',
   eyebrow: 'Trust & Security',
   version: 'Version 1.2',
-  published: '13 December 2026',
+  lastUpdated: '13 December 2026',
+  organisation: 'GetMine Ltd',
+  contact: 'security@getmine.ai',
+  precedence: {
+    beforeLink: 'The',
+    afterLink: 'is the governing statement; where the two could be read differently, the privacy policy prevails.',
+  },
   summary:
-    'The short version: your vault lives on your computer, encrypted. We hold no central copy of your records and do not train AI models on them. Information is relayed and handled temporarily in memory for processing and delivery.',
+    'your vault lives on your computer, encrypted. We hold no central copy of your records and do not train AI models on them. Information is relayed and handled temporarily in memory for processing and delivery.',
   lead:
     'GetMine is built so your health information can work for you without giving up control. This page is how we approach security today, what we are building toward, and, just as important, what we do not yet claim.',
   sections: [
@@ -168,19 +181,20 @@ export const trustPage = {
 } as const;
 
 
-/**
- * The beta terms — ruled by Sabine 31 Jul 2026 (lawyer-lens pass applied).
- * Rendered by /terms; joins the regulatory pack as document 10. The privacy
- * policy governs data; these terms defer to it explicitly.
- */
 export const termsPage = {
+  pageTitle: 'Terms | GetMine.ai',
+  description: 'Plain-English terms for using GetMine during the open beta.',
+  contact: 'hello@getmine.ai',
+  summaryLabel: 'The short version:',
   summary:
     `${betaAllowance} Mina is not a doctor, and your vault is yours, on your computer, and it stays there whatever you decide about us.`,
   title: 'Plain terms for the open beta',
   eyebrow: 'Terms',
   organisation: 'GetMine Ltd',
-  lead:
-    'A short, plain-English set of terms for using GetMine during the open beta. GetMine Ltd, England and Wales, company number 17070331. The privacy policy governs everything about your data; where these terms and the policy could be read differently, the policy prevails.',
+  lead: {
+    beforeLink: 'GetMine Ltd, England and Wales, company number 17070331. The',
+    afterLink: 'governs everything about your data; where these terms and the policy could be read differently, the policy prevails.',
+  },
   sections: [
     {
       heading: 'What the open beta is',

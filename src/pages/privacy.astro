@@ -1,24 +1,23 @@
 ---
 import { linkify } from '../scripts/linkify';
 import LegalPage from '../layouts/LegalPage.astro';
-import { privacyPolicy as policy } from '../data/regulatory';
-import { visitCounting as visitCountingCopy } from '../data/visitCounting';
+import { privacyPolicy as policy, updatedLabel, visitCounting } from '../data/regulatory';
 
 ---
-<LegalPage page="privacy" title="Privacy policy | GetMine.ai" description="The GetMine privacy policy for the desktop app, getmine.ai website and Mina on WhatsApp." canonical="https://getmine.ai/privacy">
-  <p class="page-eyebrow">Privacy</p>
+<LegalPage page="privacy" title={policy.pageTitle} description={policy.description} canonical="https://getmine.ai/privacy">
+  <p class="page-eyebrow">{policy.eyebrow}</p>
   <h1 class="page-headline">{policy.title}</h1>
 
   <p class="policy-scope">{policy.scope}</p>
-  <aside class="policy-summary"><strong>In short:</strong> {policy.summary.replace('In short: ', '')}</aside>
+  <aside class="policy-summary"><strong>{policy.summaryLabel}</strong> {policy.summary}</aside>
 
-  <nav class="contents" aria-label="Privacy policy sections">
-    <a href="#mina">Mina and AI</a>
-    <a href="#whatsapp">WhatsApp</a>
+  <nav class="contents" aria-label={policy.contentsLabel}>
+    <a href="#mina">{policy.navigation.mina}</a>
+    <a href="#whatsapp">{policy.navigation.whatsapp}</a>
     <a href="#sources">{policy.sources.heading}</a>
     <a href="#visit-counting">{policy.holdings.heading}</a>
-    <a href="#leave">Leaving</a>
-    <a href="#providers">Providers</a>
+    <a href="#leave">{policy.navigation.leaving}</a>
+    <a href="#providers">{policy.navigation.providers}</a>
     <a href="#rights">{policy.rights.heading}</a>
   </nav>
 
@@ -43,7 +42,7 @@ import { visitCounting as visitCountingCopy } from '../data/visitCounting';
   <section class="page-section" id="visit-counting">
     <h2>{policy.holdings.heading}</h2>
     {policy.holdings.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-    <p>{policy.holdings.website} <a href="/privacy?count=off#visit-counting">{visitCountingCopy.action}</a>.</p>
+    <p>{policy.holdings.website} <a href={visitCounting.url}>{visitCounting.action}</a>.</p>
     <p>{policy.holdings.whatsapp}</p>
     <h3 id="leave">{policy.leaving.heading}</h3>
     <p>{policy.leaving.body}</p>
@@ -61,7 +60,7 @@ import { visitCounting as visitCountingCopy } from '../data/visitCounting';
 
   <aside class="controller-notice" set:html={linkify(policy.controller)} />
   <p class="policy-updated">
-    Last updated: {policy.lastUpdated} · {policy.organisation}
+    {updatedLabel} {policy.lastUpdated} · {policy.organisation}
   </p>
 </LegalPage>
 

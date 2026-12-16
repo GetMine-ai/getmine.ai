@@ -1,15 +1,13 @@
 ---
 import { linkify } from '../scripts/linkify';
 import LegalPage from '../layouts/LegalPage.astro';
-// Document 09 of the regulatory pack. THE PACK IS CANONICAL and this page
-// renders src/data/regulatory.ts, which mirrors it. Never write copy here.
-import { trustPage } from '../data/regulatory';
+import { trustPage, updatedLabel, privacyLink } from '../data/regulatory';
 ---
-<LegalPage page="trust" title="Trust &amp; Security | GetMine.ai" description="How GetMine approaches security today, what we are building toward, and what we do not yet claim." canonical="https://getmine.ai/trust">
+<LegalPage page="trust" title={trustPage.pageTitle} description={trustPage.description} canonical="https://getmine.ai/trust">
     <p class="page-eyebrow">{trustPage.eyebrow}</p>
     <h1 class="page-headline">{trustPage.title}</h1>
 
-    <aside class="policy-summary"><strong>The short version:</strong> {trustPage.summary.replace('The short version: ', '')}</aside>
+    <aside class="policy-summary"><strong>{trustPage.summaryLabel}</strong> {trustPage.summary}</aside>
 
     <p class="page-lead">{trustPage.lead}</p>
 
@@ -31,10 +29,10 @@ import { trustPage } from '../data/regulatory';
     <div class="page-section">
       <h2>{trustPage.questions.heading}</h2>
       {trustPage.questions.paragraphs.map((paragraph) => <p set:html={linkify(paragraph)} />)}
-      <p>The <a href="/privacy">privacy policy</a> is the governing statement; where the two could be read differently, the privacy policy prevails.</p>
+      <p>{trustPage.precedence.beforeLink} <a href={privacyLink.url}>{privacyLink.label}</a> {trustPage.precedence.afterLink}</p>
     </div>
 
-    <p class="page-lead" style="font-size:.85em;opacity:.75">Last updated: {trustPage.published} &middot; GetMine Ltd &middot; <a href="mailto:security@getmine.ai">security@getmine.ai</a></p>
+    <p class="page-lead" style="font-size:.85em;opacity:.75">{updatedLabel} {trustPage.lastUpdated} &middot; {trustPage.organisation} &middot; <a href={"mailto:" + trustPage.contact}>{trustPage.contact}</a></p>
 </LegalPage>
 
 <style>
