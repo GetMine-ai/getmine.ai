@@ -6,8 +6,7 @@
  * release-link assertion refuses to approve a production flip while either
  * URL remains empty.
  *
- * WAVE-12 FILL, COMPLETED 25 NOV 2026 from the published assets (wave-12 = latest).
- * The moment the wave assets are published, fill:
+ * The moment a wave's assets are published, fill:
  *   - sha256: the checksum of each published asset (shasum -a 256 <file>)
  *   - sizeMB: the asset size rounded to the nearest MB (0 hides the size line)
  * Then run `pnpm assert:downloads` — it must pass before build:release will.
@@ -24,16 +23,16 @@ export interface BuildInfo {
 
 export const builds: { mac: BuildInfo; windows: BuildInfo } = {
   mac: {
-    url: 'https://github.com/GetMine-ai/releases/releases/download/wave-12.patch-2/GetMine-Installer.pkg',
+    url: 'https://github.com/GetMine-ai/releases/releases/download/wave-13/GetMine-Installer.pkg',
     version: 'GetMine-Installer', // see note below: must be a substring of the release identity
-    sizeMB: 185.0,
+    sizeMB: 186.0,
     filename: 'GetMine-Installer.pkg',
     minOs: 'macOS 14 or later',
     signedBy: 'GETMINE LTD',
-    sha256: 'd0010ec5d9ffb6ba256202c7aa93f9dac7dd42b1d1400567364159f90d82ccc8',
+    sha256: '8b970d2313d33fcea5c1993de5f07723967434ddd3c51c2c316952c8fdc43ba2',
   },
   windows: {
-    url: 'https://github.com/GetMine-ai/releases/releases/download/wave-12.patch-2/GetMine-Setup.exe',
+    url: 'https://github.com/GetMine-ai/releases/releases/download/wave-13/GetMine-Setup.exe',
     version: 'GetMine-Setup', // see note below: must be a substring of the release identity
     sizeMB: 2.0,
     filename: 'GetMine-Setup.exe',
