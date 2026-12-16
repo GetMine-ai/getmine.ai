@@ -1,5 +1,9 @@
+export const betaAllowance = 'The beta includes a free allowance of Mina credits.';
+export const betaUsage = `${betaAllowance} Credits are deducted based on your usage.`;
+export const betaTopUp = 'If you run out, you can top up.';
+export const betaCredits = `${betaUsage} ${betaTopUp}`;
+
 /**
- * WhatsApp wording approved 26–30 Oct 2026, implemented on develop 31 Oct.
  * The corresponding regulatory-pack refresh remains a separate pending task.
  *
  * THE regulatory content module — one repository feeding every interface (Sabine's
@@ -31,59 +35,66 @@ export const privacyPolicy = {
   vault: {
     heading: 'Your Health Vault: yours, on your computer',
     paragraphs: [
-      'Everything you add or connect, such as health records, documents, emails, photos and notes, is kept in your Health Vault on your own computer. We have no copy and we can’t see it. The app only tells us counts, like how many records you have, never what they say.',
-      'Your vault is encrypted, so only you can open it, with your password or the twelve recovery words you get when you create it. Keep those words somewhere safe. We can’t lose or leak what we don’t have, so keeping your computer protected, and being careful with any export you choose to make, is in your hands.',
+      'Everything you add or connect is kept in your encrypted vault on your computer. GetMine keeps no central copy of your vault. When you connect a service, use Mina or exchange messages on WhatsApp, the information needed for that task passes through GetMine’s server.',
+      'Your vault is encrypted, so only you can open it, with your password or the twelve recovery words you get when you create it. Keep those words somewhere safe.',
       'If you delete GetMine, your health records stay on your computer’s hard disk. Only the GetMine app and Mina go.',
     ],
   },
   mina: {
     heading: 'When Mina helps you',
     paragraphs: [
-      'Mina uses an AI service, Anthropic. To answer a question, or to file something you’ve added, she sends only the part of your records the task needs. Never your whole vault, and never your passwords.',
-      'Before Mina can help, you give your consent once, in the app. Her requests then pass through our server, which handles their contents temporarily in memory for processing and counts them against your credit.',
+      'You give permission in the app before Mina uses Anthropic’s AI service to answer your questions or read what you add.',
+      'Our server relays only what Anthropic needs for the task. This can include your question, what Mina remembers about you, relevant parts of your records and what you add. We never send your whole vault or your passwords. Anthropic normally deletes requests and replies within 30 days, with exceptions for certain services, agreements and legal or safety requirements.',
+      'GetMine keeps no central copy of your health records and does not use them to train AI models.',
     ],
   },
   whatsapp: {
     heading: 'Using Mina on WhatsApp',
     paragraphs: [
       'When you use Mina on WhatsApp, GetMine acts as a relay, passing messages and files between WhatsApp and your computer. Their contents are handled temporarily in server memory for delivery and are not retained as records on our servers.',
-      'Using WhatsApp is optional. Messages and files exchanged with Mina pass through Meta’s WhatsApp Business Platform. If a question or Mina’s reply includes health information, that information passes through WhatsApp too.',
-      'Disconnecting WhatsApp from GetMine stops future exchanges but does not erase messages already delivered to your chat or saved in backups. We recommend reviewing your WhatsApp backup settings and deleting sensitive messages and files when you no longer need them.',
+      'WhatsApp is optional. When you use it, Meta’s WhatsApp Business Platform carries messages and files between you and your vault. WhatsApp’s privacy and retention policies apply to what you send and receive, including any health information.',
+      'To help keep your health information private on your phone, we strongly recommend turning on WhatsApp’s Chat Lock for your conversation with Mina.',
+      'Disconnecting WhatsApp from GetMine stops future exchanges but does not erase messages already delivered to your chat or saved in backups.',
     ],
     policyIntro: 'WhatsApp’s own processing and retention are described in its ',
     policyLabel: 'Privacy Policy',
-    policyUrl: 'https://www.whatsapp.com/legal/privacy-policy-uk',
+    policyUrl: 'https://www.whatsapp.com/legal/privacy-policy',
   },
   sources: {
     heading: 'Sources you connect',
     googlePolicy: { label: 'Google’s rules', url: 'https://developers.google.com/terms/api-services-user-data-policy' },
     bullets: [
-      'Sync your UK NHS record through our partner Patients Know Best once you’ve registered with them.',
+      'You can sync records from our partner Patients Know Best to your vault, including records from participating hospitals and clinics. Currently, GP records are available only from practices in England. We keep a secure key while you’re connected to Patients Know Best and a record of when you connect and disconnect. Disconnecting in GetMine removes the link to your Patients Know Best account.',
       'Choose when to scan, which emails and attachments to save, and disconnect anytime. GetMine cannot send, change or delete your emails. For Gmail, we follow Google’s rules, including its Limited Use requirements.',
     ],
   },
   holdings: {
     heading: 'What we hold',
-    /** The website-counting sentence ends this paragraph; privacy.astro adds the
-     *  turn-off link after it (src/data/visitCounting.ts). */
-    summaryParagraph:
-      'We hold only what we need to run the beta: your account details, such as your email address and your consent; where your GetMine installer came from, to administer referrals; how much you use Mina, and any credit you buy; how the app is used, never your records, questions or answers; and your feedback, if you send it. None of this is health information, so please keep health details out of your feedback. On our website, we count how many people visit and what they read, as daily totals only: no cookies, and nothing that identifies you.',
     paragraphs: [
-      'If you set up GetMine through WhatsApp, we collect the same setup details through that conversation, together with your WhatsApp number.',
-      'We keep this while you’re in the beta and delete it when you leave. For legal reasons, two things stay longer: the record of your consent, for 6 years, and a record of payments that doesn’t name you, for our accounts. Card details go to our payment provider, Stripe, never to us.',
-      'A few third-party providers help us run the beta: Stripe for payments, an email provider for our emails, hosting providers for our website and server, and Meta for WhatsApp exchanges. The “When Mina helps you” and “Using Mina on WhatsApp” sections explain when information sent to providers may contain health information. Where a provider is based outside the UK, we use the UK’s approved safeguards. We hold this to run the beta you joined, to improve GetMine, and to keep the accounts the law requires.',
+      'We hold only what we need to run the beta: your account details, such as your email address and your consent; where your GetMine installer came from, to administer referrals; how much you use Mina, and any credit you buy; and your feedback, if you send it.',
+      'To improve GetMine, we collect basic demographic information and track how you use the app. This never includes the contents of your records, your questions or Mina’s answers. Please keep health details out of your feedback.',
     ],
+    website: 'On our website, we count how many people visit and what they read, as daily totals only: no cookies, and nothing that identifies you.',
+    whatsapp: 'If you set up GetMine through WhatsApp, we collect the same setup details through that conversation, together with your WhatsApp number. If you connect WhatsApp, we keep your number to manage your WhatsApp connection. We delete it when you leave GetMine.',
+  },
+  leaving: {
+    heading: 'When you leave the beta',
+    body: 'We delete this from active records when you leave the beta. Copies may remain until backups expire or are replaced. We keep technical logs for up to 30 days, proof of your consent for 6 years after you leave and billing records including payment references for 7 years. Card details go to our payment provider, Stripe, never to us.',
+  },
+  providers: {
+    heading: 'Who we share information with',
+    body: 'A few third-party providers help us run the beta: Stripe for payments, an email provider for our emails, hosting providers for our website and server, and Meta for WhatsApp exchanges. The “When Mina helps you” and “Using Mina on WhatsApp” sections explain when information sent to providers may contain health information. Where we transfer information outside the UK, we use recognised protections. You can ask us for a copy of any safeguards we rely on. We hold this to run the beta you joined, to improve GetMine, and to keep the accounts the law requires.',
   },
   rights: {
     heading: 'Your rights',
     paragraphs: [
       'You can withdraw your consent by leaving the beta in the app. Your vault stays with you. You can ask for a copy of the personal information we hold, ask us to correct or delete it, or exercise your other data protection rights.',
-      'You can also complain to the Information Commissioner’s Office (ico.org.uk).',
+      'You can complain to GetMine at privacy@getmine.ai or to the Information Commissioner’s Office (ICO).',
     ],
   },
   controller:
-    'Who we are: GetMine Ltd, registered in England and Wales, company number 17070331. We are responsible for what is listed under “What we hold”. Contact: privacy@getmine.ai.',
-  lastUpdated: '19 November 2026',
+    'Who we are: GetMine Ltd, registered in England and Wales, company number 17070331. We are responsible for what is listed under “What we hold”.',
+  lastUpdated: '13 December 2026',
 } as const;
 
 
@@ -91,7 +102,7 @@ export const trustPage = {
   title: 'Your vault stays with you.',
   eyebrow: 'Trust & Security',
   version: 'Version 1.2',
-  published: '31 October 2026',
+  published: '13 December 2026',
   summary:
     'The short version: your vault lives on your computer, encrypted. We hold no central copy of your records and do not train AI models on them. Information is relayed and handled temporarily in memory for processing and delivery.',
   lead:
@@ -132,7 +143,7 @@ export const trustPage = {
     {
       heading: 'The logins you grant',
       paragraphs: [
-        'The logins you grant are kept locked on your computer, apart from your health records. A copy of your vault, wherever it ends up, contains no usable login to anything.',
+        'Your health records stay in your encrypted vault on your computer. Login details are encrypted, and the key that opens them is kept separately from your vault. A copy of your vault, wherever it ends up, contains no usable login to anything.',
       ],
     },
     {
@@ -166,7 +177,7 @@ export const trustPage = {
  */
 export const termsPage = {
   summary:
-    'the beta is free and comes with credit for Mina, you can top up with more credit if you want it, Mina is not a doctor, and your vault is yours, on your computer, and it stays there whatever you decide about us.',
+    `${betaAllowance} Mina is not a doctor, and your vault is yours, on your computer, and it stays there whatever you decide about us.`,
   title: 'Plain terms for the open beta',
   eyebrow: 'Terms',
   organisation: 'GetMine Ltd',
@@ -175,7 +186,7 @@ export const termsPage = {
   sections: [
     {
       heading: 'What the open beta is',
-      body: 'GetMine is early software, free to use during the beta. Features will evolve and parts of what you see today will change.',
+      body: 'GetMine is early software. Features will evolve and parts of what you see today will change.',
     },
     {
       heading: 'Who it’s for',
@@ -191,11 +202,11 @@ export const termsPage = {
     },
     {
       heading: 'The AI that’s included',
-      body: 'The beta includes free credit for Mina. Top-ups are in Settings, Billing: Stripe takes the payment, and we never see your card. What Mina sends, and to whom, is in the privacy policy, and happens only after you’ve given your consent, which we ask for when you start adding your records.',
+      body: `${betaCredits} Top-ups are in Settings, Billing: Stripe takes the payment, and we never see your card. Mina uses AI only with your permission in the app. Our Privacy Policy explains what’s shared and with whom.`,
     },
     {
       heading: 'Mina on WhatsApp',
-      body: 'Using Mina on WhatsApp is optional. To answer from your vault, Mina needs GetMine running on your computer and connected to the internet. You can disconnect WhatsApp and continue using GetMine on your computer. Our Privacy Policy explains how messages and files are handled.',
+      body: 'Using Mina on WhatsApp is optional. You can start setting up GetMine on WhatsApp before installing the app. To answer from your vault, Mina needs GetMine running on your computer and connected to the internet. You can unlink WhatsApp and continue using GetMine on your computer. Our Privacy Policy explains how we handle your number, messages and files.',
     },
     {
       id: 'refunds',
@@ -223,5 +234,5 @@ export const termsPage = {
       body: 'Write to hello@getmine.ai. These terms are governed by the law of England and Wales.',
     },
   ],
-  lastUpdated: '31 October 2026',
+  lastUpdated: '13 December 2026',
 } as const;
